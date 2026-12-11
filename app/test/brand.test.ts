@@ -11,11 +11,14 @@ describe('Double Doink brand', () => {
   it('keeps its own data folder and updates only from the fork', () => {
     expect(BRAND.folder).toBe('EverydayMeetings')
     expect(BRAND.repo).toBe('AustinF2097/yogurt')
+    expect(BRAND.feed).toBe('https://notify.pancreaserver.com/mac/everydaymeetings')
   })
-  it('builds as com.doubledoink.everydaymeetings and publishes to the fork', () => {
+  it('builds as com.doubledoink.everydaymeetings and updates from Pancreaserver', () => {
     const yml = readFileSync(new URL('../electron-builder.yml', import.meta.url), 'utf8')
     expect(yml).toMatch(/^appId: com\.doubledoink\.everydaymeetings$/m)
     expect(yml).toMatch(/^productName: EverydayMeetings$/m)
-    expect(yml).toMatch(/^ {2}owner: AustinF2097$/m)
+    expect(yml).toMatch(/^ {2}provider: generic$/m)
+    expect(yml).toContain(`  url: ${BRAND.feed}`)
+    expect(yml).not.toMatch(/UsageDescription: Yogurt /)
   })
 })

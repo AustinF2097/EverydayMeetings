@@ -31,7 +31,9 @@ if [ "$LOCAL" = 1 ]; then
   node - "$LOCAL_DIR" <<'JS' > "$LOCAL_DIR/config.json"
 const path = require('node:path')
 const dir = process.argv[2]
-console.log(JSON.stringify({ extends: path.resolve('electron-builder.yml'), publish: null, forceCodeSigning: true,
+// EM_UPDATE_URL: a local build that still updates itself from that feed (Ship It → Pancreaserver)
+const feed = process.env.EM_UPDATE_URL
+console.log(JSON.stringify({ extends: path.resolve('electron-builder.yml'), publish: feed ? { provider: 'generic', url: feed } : null, forceCodeSigning: true,
   mac: { identity: 'Yogurt Local', notarize: false, entitlements: path.join(dir, 'mac.plist'),
     entitlementsInherit: path.join(dir, 'mac.inherit.plist') } }))
 JS
@@ -73,7 +75,7 @@ for h in whisper-server parakeet-server; do [ -x "$APP/Contents/Resources/bin/$h
 "$APP/Contents/Resources/bin/parakeet-server" --help >/dev/null 2>&1 || { echo "the packaged parakeet-server doesn't start" >&2; exit 1; }
 # and it reads a clip on this Mac's graphics (Metal), as it will in meetings, when its model is here: the one this Mac's
 # own Yogurt downloaded (only read), or YOGURT_PARAKEET_MODEL
-PK_MODEL="${YOGURT_PARAKEET_MODEL:-$HOME/Library/Application Support/Yogurt/models/asr/ggml-parakeet-tdt-0.6b-v3-q8_0.bin}"
+PK_MODEL="${YOGURT_PARAKEET_MODEL:-$HOME/Library/Application Support/EverydayMeetings/models/asr/ggml-parakeet-tdt-0.6b-v3-q8_0.bin}"
 if [ -f "$PK_MODEL" ]; then
   node scripts/whisper-smoke.mjs --engine parakeet --bin "$APP/Contents/Resources/bin/parakeet-server" --model "$PK_MODEL" \
     --wav native/.whisper-build/samples/jfk.wav --expect country,ask --silence --runs 1 --label packaged-parakeet-metal \
@@ -89,8 +91,12 @@ DMG=dist/EverydayMeetings-mac-arm64.dmg
 # electron-builder signed the disk image too (dmg.sign); signing it again here would change it after latest-mac.yml
 verify_identity "$DMG"
 if [ "$LOCAL" = 1 ]; then
-  [ ! -e "$APP/Contents/Resources/app-update.yml" ] || { echo 'Local builds must not have a release feed' >&2; exit 1; }
-  [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = so.yogurt.app ] || exit 1
+  if [ -n "${EM_UPDATE_URL:-}" ]; then
+    [ -e "$APP/Contents/Resources/app-update.yml" ] && [ -e dist/latest-mac.yml ] || { echo "the build has no update feed for $EM_UPDATE_URL" >&2; exit 1; }
+  else
+    [ ! -e "$APP/Contents/Resources/app-update.yml" ] || { echo 'Local builds must not have a release feed' >&2; exit 1; }
+  fi
+  [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = com.doubledoink.everydaymeetings ] || { echo 'the app has the wrong bundle ID' >&2; exit 1; }
 
 fi
 if [ "${YOGURT_NOTARIZE:-1}" = 0 ]; then
