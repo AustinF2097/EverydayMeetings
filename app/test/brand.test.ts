@@ -21,5 +21,6 @@ describe('Double Doink brand', () => {
     expect(yml).toMatch(/^ {2}provider: generic$/m)
     expect(yml).toContain(`  url: ${BRAND.feed}`)
     expect(yml).not.toMatch(/UsageDescription: Yogurt /)
+    expect(yml).toMatch(/^dmg:\n  title: EverydayMeetings$/m)
   })
 })
