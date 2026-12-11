@@ -1,15 +1,13 @@
-# EverydayMeetings (Double Doink): builds the Mac app on GitHub's Macs whenever the app changes on double-doink, and
-# publishes EverydayMeetings-mac-arm64.dmg as this fork's newest release (tag em-<version>). Ship It's EverydayMeetings
-# button then copies it onto Pancreaserver (pancreaserver-notify/everydaymeetings/publish.sh).
+# EverydayMeetings (Double Doink): builds the Mac app on GitHub's Macs, only when run by hand (Actions → EverydayMeetings
+# Mac build → Run workflow; builds normally happen on the Air with Ship It), and publishes EverydayMeetings-mac-arm64.dmg
+# as this repo's newest release (tag em-<version>). Ship It's EverydayMeetings button then copies it onto Pancreaserver
+# (pancreaserver-notify/everydaymeetings/publish.sh).
 # Signed only on the runner (ad hoc), not by Apple: macOS asks once, via System Settings → Privacy & Security →
 # Open Anyway. With a Developer ID later, sign and notarize here instead.
 # Uses its own em- tags so Yogurt's release.yml (v* tags) never runs.
 name: EverydayMeetings Mac build
 
 on:
-  push:
-    branches: [double-doink]
-    paths: ['app/**', 'packages/**', 'pnpm-lock.yaml', '.github/workflows/everydaymeetings-mac.yml']
   workflow_dispatch:
 
 permissions:
