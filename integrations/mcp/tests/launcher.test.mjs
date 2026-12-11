@@ -44,8 +44,8 @@ const nowhere = { YOGURT_MCP_HELPER: here("no-such-helper") };
 
 test("a Mac: Yogurt in Applications, then the person's own Applications", () => {
   assert.deepEqual(helperPlaces("darwin", {}, "/Users/sam"), [
-    "/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
-    "/Users/sam/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp",
+    "/Applications/EverydayMeetings.app/Contents/Resources/bin/yogurt-mcp",
+    "/Users/sam/Applications/EverydayMeetings.app/Contents/Resources/bin/yogurt-mcp",
   ]);
 });
 
@@ -55,25 +55,25 @@ test("Windows: where Yogurt last said it is installed, then the usual folder", (
     LOCALAPPDATA: "C:\\Users\\sam\\AppData\\Local",
   };
   const read = (file) =>
-    file === "C:\\Users\\sam\\AppData\\Roaming\\Yogurt\\mcp-launch"
+    file === "C:\\Users\\sam\\AppData\\Roaming\\EverydayMeetings\\mcp-launch"
       ? "D:\\Apps\\Yogurt\\Yogurt.exe\n"
       : undefined;
   assert.deepEqual(helperPlaces("win32", env, "C:\\Users\\sam", read), [
     "D:\\Apps\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
-    "C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
+    "C:\\Users\\sam\\AppData\\Local\\Programs\\EverydayMeetings\\resources\\bin\\yogurt-mcp.exe",
   ]);
   assert.deepEqual(helperPlaces("win32", env, "C:\\Users\\sam", () => undefined), [
-    "C:\\Users\\sam\\AppData\\Local\\Programs\\Yogurt\\resources\\bin\\yogurt-mcp.exe",
+    "C:\\Users\\sam\\AppData\\Local\\Programs\\EverydayMeetings\\resources\\bin\\yogurt-mcp.exe",
   ]);
 });
 
 test("Linux: the copy the AppImage leaves in the profile folder", () => {
   assert.deepEqual(helperPlaces("linux", {}, "/home/sam"), [
-    "/home/sam/.config/Yogurt/bin/yogurt-mcp",
+    "/home/sam/.config/EverydayMeetings/bin/yogurt-mcp",
   ]);
   assert.deepEqual(
     helperPlaces("linux", { XDG_CONFIG_HOME: "/data/config" }, "/home/sam"),
-    ["/data/config/Yogurt/bin/yogurt-mcp"],
+    ["/data/config/EverydayMeetings/bin/yogurt-mcp"],
   );
 });
 
@@ -86,7 +86,7 @@ test("the profile folder follows YOGURT_USER_DATA, like the helper", () => {
 });
 
 test("the first place with a program wins, and YOGURT_MCP_HELPER replaces them all", () => {
-  const second = "/Users/sam/Applications/Yogurt.app/Contents/Resources/bin/yogurt-mcp";
+  const second = "/Users/sam/Applications/EverydayMeetings.app/Contents/Resources/bin/yogurt-mcp";
   const find = (env, there) =>
     findHelper({
       platform: "darwin",

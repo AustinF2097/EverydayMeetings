@@ -1,3 +1,4 @@
+import { branded } from './brand'
 /**
  * The interface in the user's language. English text is the key: t('New conversation') looks it up in the
  * language's table and falls back to the English. Tables live in shared/locales/<id>.json; en.json
@@ -99,7 +100,7 @@ export function onLanguage(l: () => void) {
 }
 
 /** The text in the current language */
-export const t = (text: string, vars?: Vars) => translate(tables, current, text, vars)
+export const t = (text: string, vars?: Vars) => branded(translate(tables, current, text, vars))
 /** Marks text to translate where it's shown (lists and constants); returns it unchanged */
 export const msg = (text: string) => text
 

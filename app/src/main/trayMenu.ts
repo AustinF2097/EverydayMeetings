@@ -1,3 +1,4 @@
+import { APP_NAME } from '../shared/brand'
 import { language, t } from '../shared/i18n'
 import { dayLabel, daysAgo } from '../shared/dates'
 import { formatElapsed } from '../shared/wave'
@@ -126,7 +127,7 @@ export function trayItems(active: { id?: string; eventId?: string | null; title:
 /** macOS shows the timer beside its template icon, except while Yogurt's pill or notch is on screen showing the recording
  * (indicatorShown): one live timer on screen. Other platforms mark the running timer in the tooltip. */
 export function trayLook(os: string, active: { paused: boolean; indicatorShown?: boolean } | null, elapsedMs: number, next?: CalEvent, now = Date.now(), clock = formatTrayTime, named = true): { icon: 'tray' | 'tray-titled' | 'tray-color' | 'tray-recording'; template: boolean; title: string | null; tooltip: string } {
-  const tooltip = active?.paused ? t('Recording paused') : active ? t('Yogurt is recording') : 'Yogurt'
+  const tooltip = active?.paused ? t('Recording paused') : active ? t('Yogurt is recording') : APP_NAME
   const title = trayTitle(active ? { elapsedMs, paused: active.paused } : null, next, now, clock, named)
   if (os === 'darwin') {
     const shown = active?.indicatorShown ? '' : title

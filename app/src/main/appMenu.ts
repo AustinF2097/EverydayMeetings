@@ -1,3 +1,4 @@
+import { APP_NAME } from '../shared/brand'
 import { app, BrowserWindow, ipcMain, Menu, type BaseWindow, type MenuItemConstructorOptions } from 'electron'
 import { onLanguage, t } from '../shared/i18n'
 import { quitByUser } from './quitByUser'
@@ -72,7 +73,7 @@ function pcMenuTemplate(sidebar: { open: boolean | null; toggle(): void } | unde
   return [
     { label: t('File'), submenu: [
       { role: 'close', label: t('Close Window'), accelerator: 'Ctrl+W' },
-      { id: 'quit', label: t('Quit {app}', { app: 'Yogurt' }), accelerator: 'Ctrl+Q', click: () => quitByUser() },
+      { id: 'quit', label: t('Quit {app}', { app: APP_NAME }), accelerator: 'Ctrl+Q', click: () => quitByUser() },
     ] },
     { label: t('Edit'), submenu: [
       ...undoItems(os, pageUndo),

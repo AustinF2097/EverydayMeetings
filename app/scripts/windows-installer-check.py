@@ -1,5 +1,5 @@
 # CI (Windows): click through the real installer like a person would, then update over it silently like the app does.
-#   python scripts/windows-installer-check.py dist/Yogurt-windows-x64.exe <screenshots folder>
+#   python scripts/windows-installer-check.py dist/EverydayMeetings-windows-x64.exe <screenshots folder>
 # 1. custom install folder and models folder, chosen on the pages; 2. a silent update over it (no pages, nothing moved);
 # 3. the installed app (fake mode, nothing downloaded) looks for its models in the chosen folder;
 # 4. a fresh install with the defaults; 5. models already there: the models page is skipped.
@@ -14,8 +14,8 @@ SHOTS = Path(sys.argv[2]).resolve()
 SHOTS.mkdir(parents=True, exist_ok=True)
 APP_DIR = Path(r'C:\YogurtTest\app')
 MODELS = Path(r'C:\YogurtModels')
-PROFILE = Path(os.environ['APPDATA']) / 'Yogurt'
-DEFAULT_APP_DIR = Path(os.environ['LOCALAPPDATA']) / 'Programs' / 'Yogurt'
+PROFILE = Path(os.environ['APPDATA']) / 'EverydayMeetings'
+DEFAULT_APP_DIR = Path(os.environ['LOCALAPPDATA']) / 'Programs' / 'EverydayMeetings'
 UNINSTALL = r'Software\Microsoft\Windows\CurrentVersion\Uninstall'
 
 results: list[tuple[str, bool]] = []

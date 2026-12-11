@@ -1,3 +1,4 @@
+import { APP_NAME } from '../shared/brand'
 import { createShareGuard, hiddenWhenSharing, newWindow } from './windows'
 import { watchDisplayNotch } from './displayNotch'
 import type { DisplayNotch } from '../shared/widgetMorph'
@@ -135,7 +136,7 @@ import type { RecordingIndicator, NoteSaveResult, StartResult } from '../shared/
 // the transcript's player streams each meeting's audio from here; seeking needs stream support (before ready)
 protocol.registerSchemesAsPrivileged([{ scheme: AUDIO_SCHEME, privileges: { standard: true, secure: true, stream: true } }])
 
-app.setName('Yogurt')
+app.setName(APP_NAME)
 // Windows shows notifications only for an app with this id (the installer's shortcut carries the same one, electron-builder appId)
 if (process.platform === 'win32') app.setAppUserModelId('so.yogurt.app')
 app.setPath('userData', userDataDir())
@@ -217,7 +218,7 @@ function createWindow() {
   const place = placeWindow(remember ? loadWindowState(stateFile) : null, screen.getAllDisplays().map((d) => d.workArea), { width: 1100, height: 760, minWidth: 720, minHeight: 520 })
   win = newWindow({
     x: place.x, y: place.y, width: place.width, height: place.height, minWidth: 720, minHeight: 520,
-    title: 'Yogurt',
+    title: APP_NAME,
     // Linux takes the dock and Alt+Tab icon from the window itself when no installed .desktop file claims it
     // (an AppImage, or pnpm dev); without one the desktop shows a generic gear
     ...(process.platform === 'linux' ? { icon: linuxWindowIcon() } : {}),

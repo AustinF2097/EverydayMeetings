@@ -1,3 +1,4 @@
+import { APP_NAME } from './brand'
 import { transcriptSpeaker } from './transcript'
 import { tidyCitations } from './citations'
 /**
@@ -98,9 +99,9 @@ export function toClipboard(md: string, includeCredit = false): { text: string; 
   const doc = mdToDoc(md)
   const text = docText(doc), html = docHtml(doc)
   if (!includeCredit || !text.trim()) return { text, html }
-  const link = `<a href="${projectWebsite}" style="color:inherit">Yogurt</a>`
+  const link = `<a href="${projectWebsite}" style="color:inherit">${APP_NAME}</a>`
   return {
-    text: `${text}\n\n${recordedWith('Yogurt')} · ${siteName}`,
+    text: `${text}\n\n${recordedWith(APP_NAME)} · ${siteName}`,
     html: `${html}<p style="margin:1em 0 0;color:#767676"><small>${recordedWith(link)} · ${siteName}</small></p>`,
   }
 }

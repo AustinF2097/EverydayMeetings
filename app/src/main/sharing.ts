@@ -4,8 +4,9 @@ import { docToMd } from '../shared/markdown'
 import { transcriptDoc } from '../shared/exportNotes'
 import type { SharedLink, ShareOptions, ShareProblem, ShareView, ShareUpdate } from '../shared/sharing'
 import type { Store } from './store'
+import { SHARE_API, SHARE_SITE } from '../shared/brand'
 
-const API = 'https://share-api.yogurt.so/v1/shares'
+const API = `${SHARE_API}/v1/shares`
 const DAY = 86_400_000
 const DEBOUNCE = 1500
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
@@ -84,7 +85,7 @@ export function createSharing(d: { store: Store; storage: Storage; changed(): vo
       summary: content?.summary ?? '', available: !!content && store.meeting(id)?.trashedAt == null,
       ...(shared ? { share: shared, problem: shared.problem } : {}) }
     if (r?.status === 'live' && r.secret) {
-      try { view.url = shareLink('https://yogurt.so', r.id, secrets.open(r.secret).key) }
+      try { view.url = shareLink(SHARE_SITE, r.id, secrets.open(r.secret).key) }
       catch { view.problem = 'storage' }
     }
     return view

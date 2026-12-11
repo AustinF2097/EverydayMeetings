@@ -6,10 +6,10 @@ export function profileFolder(platform, env, home) {
   const path = platform === "win32" ? nodePath.win32 : nodePath.posix;
   if (env.YOGURT_USER_DATA) return env.YOGURT_USER_DATA;
   if (platform === "darwin")
-    return path.join(home, "Library", "Application Support", "Yogurt");
+    return path.join(home, "Library", "Application Support", "EverydayMeetings");
   if (platform === "win32")
-    return env.APPDATA ? path.join(env.APPDATA, "Yogurt") : undefined;
-  return path.join(env.XDG_CONFIG_HOME || path.join(home, ".config"), "Yogurt");
+    return env.APPDATA ? path.join(env.APPDATA, "EverydayMeetings") : undefined;
+  return path.join(env.XDG_CONFIG_HOME || path.join(home, ".config"), "EverydayMeetings");
 }
 
 // Every place the installed helper can be, most likely first.
@@ -17,7 +17,7 @@ export function helperPlaces(platform, env, home, read = readText) {
   const path = platform === "win32" ? nodePath.win32 : nodePath.posix;
   const profile = profileFolder(platform, env, home);
   if (platform === "darwin") {
-    const inside = ["Yogurt.app", "Contents", "Resources", "bin", "yogurt-mcp"];
+    const inside = ["EverydayMeetings.app", "Contents", "Resources", "bin", "yogurt-mcp"];
     return [
       path.join("/Applications", ...inside),
       path.join(home, "Applications", ...inside),
@@ -30,7 +30,7 @@ export function helperPlaces(platform, env, home, read = readText) {
     return [
       exe && path.join(path.dirname(exe), ...inside),
       env.LOCALAPPDATA &&
-        path.join(env.LOCALAPPDATA, "Programs", "Yogurt", ...inside),
+        path.join(env.LOCALAPPDATA, "Programs", "EverydayMeetings", ...inside),
     ].filter(Boolean);
   }
   // Linux: the AppImage mounts somewhere new each time, so Yogurt keeps a copy of the helper in its profile folder.

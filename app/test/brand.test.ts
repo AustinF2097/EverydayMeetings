@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { BRAND, branded } from '../src/shared/brand'
+
+describe('Double Doink brand', () => {
+  it('names the app EverydayMeetings in place of Yogurt, whole words only', () => {
+    expect(branded('Quit Yogurt', BRAND.name)).toBe('Quit EverydayMeetings')
+    expect(branded('Yogurt is recording', BRAND.name)).toBe('EverydayMeetings is recording')
+    expect(branded('yogurt-mcp FrozenYogurt', BRAND.name)).toBe('yogurt-mcp FrozenYogurt')
+  })
+  it('keeps its own data folder and updates only from the fork', () => {
+    expect(BRAND.folder).toBe('EverydayMeetings')
+    expect(BRAND.repo).toBe('AustinF2097/yogurt')
+  })
+  it('builds as com.doubledoink.everydaymeetings and publishes to the fork', () => {
+    const yml = readFileSync(new URL('../electron-builder.yml', import.meta.url), 'utf8')
+    expect(yml).toMatch(/^appId: com\.doubledoink\.everydaymeetings$/m)
+    expect(yml).toMatch(/^productName: EverydayMeetings$/m)
+    expect(yml).toMatch(/^ {2}owner: AustinF2097$/m)
+  })
+})
