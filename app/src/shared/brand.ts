@@ -7,7 +7,7 @@
  * this build's. That keeps upstream merges free of test conflicts.
  */
 const upstream = typeof process !== 'undefined' && !!process.env?.VITEST && !process.env.EM_BRAND_TEST
-export const BRAND = { name: 'EverydayMeetings', folder: 'EverydayMeetings', repo: 'AustinF2097/yogurt',
+export const BRAND = { name: 'EverydayMeetings', folder: 'EverydayMeetings', repo: 'AustinF2097/EverydayMeetings',
   /** the download page on Pancreaserver (pancreaserver-notify/everydaymeetings), for builds that update themselves */
   feed: 'https://apps.pancreaserver.com/everydaymeetings',
   /** share links: Pancreaserver's share server (pancreaserver-notify/server/shares.go), on the tailnet only */

@@ -10,7 +10,7 @@ describe('Double Doink brand', () => {
   })
   it('keeps its own data folder and updates only from the fork', () => {
     expect(BRAND.folder).toBe('EverydayMeetings')
-    expect(BRAND.repo).toBe('AustinF2097/yogurt')
+    expect(BRAND.repo).toBe('AustinF2097/EverydayMeetings')
     expect(BRAND.feed).toBe('https://apps.pancreaserver.com/everydaymeetings')
     expect(BRAND.shareSite).toBe('https://share.pancreaserver.com')
   })
