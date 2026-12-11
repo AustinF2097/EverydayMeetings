@@ -1113,5 +1113,7 @@
   "Save as Markdown…": "Markdown में सहेजें…",
   "Summary, notes and transcript": "सारांश, नोट्स और ट्रांसक्रिप्ट",
   "Terms": "शर्तों",
-  "By creating a link, you agree to our {terms} and {privacy}.": "लिंक बनाकर आप हमारी {terms} और {privacy} से सहमत होते हैं।"
+  "By creating a link, you agree to our {terms} and {privacy}.": "लिंक बनाकर आप हमारी {terms} और {privacy} से सहमत होते हैं।",
+  "Record calls automatically": "कॉल अपने-आप रिकॉर्ड करें",
+  "Start taking notes as soon as a call is detected, without asking.": "कॉल पहचानते ही बिना पूछे नोट्स लेना शुरू करें।"
 }

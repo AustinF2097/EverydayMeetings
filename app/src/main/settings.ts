@@ -63,6 +63,8 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   meetingReminders?: MeetingReminders
   /** a quiet reminder to ask everyone before recording; on unless turned off */
   recordingReminder?: boolean
+  /** Double Doink: a detected call starts its notes by itself instead of showing "Take notes?"; off unless turned on */
+  autoRecordCalls?: boolean
   liveTranscript?: boolean
   transcriptionTiming?: TranscriptionTiming
   summaryTiming?: SummaryTiming
@@ -131,6 +133,8 @@ export const includesRecordingCredit = (s: Settings): boolean => s.includeRecord
  * (beginReminderOnboarding); a profile from before it left Beta keeps what it had, off unless turned on. */
 export const tellsSpeakersApart = (s: Settings): boolean => s.tellSpeakersApart === true
 export const recordingReminderOn = (s: Settings): boolean => s.recordingReminder !== false
+/** "Record calls automatically": a detected call starts recording with no card; needs call detection on */
+export const autoRecordsCalls = (s: Settings): boolean => s.autoRecordCalls === true && meetingRemindersSetting(s) !== 'off'
 /** Old recordings stay, even if their summaries are saved or rewritten after opting out. */
 export const keepsRecording = (s: Settings, endedAt: number | null): boolean =>
   s.keepRecordings !== false || typeof s.recordingsOffAt !== 'number' || !Number.isFinite(s.recordingsOffAt) || endedAt == null || endedAt <= s.recordingsOffAt

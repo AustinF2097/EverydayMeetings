@@ -37,7 +37,7 @@ import { pathToFileURL } from 'node:url'
 import { isFake, modelsFolder, userDataDir } from './paths'
 import { ensureDesktopEntry } from './linuxDesktopEntry'
 import { logToFile } from './log'
-import { beginReminderOnboarding, meetingRemindersSetting, detectsMeetings, includesRecordingCredit, tellsSpeakersApart, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, migrateVisibility, visibilityOf, indicatorWith, summaryLanguageSetting } from './settings'
+import { beginReminderOnboarding, meetingRemindersSetting, detectsMeetings, includesRecordingCredit, tellsSpeakersApart, loadSettings, localeOf, keepsRecording, recordingReminderOn, autoRecordsCalls, spokenSetting, stopsWhenCallEnds, updateSettings, migrateVisibility, visibilityOf, indicatorWith, summaryLanguageSetting } from './settings'
 import { CALL_GONE_MS, callOnMic, micPids, useCallApps, watchEveryMs, type MicApp } from './detect'
 import { systemLocale } from './locale'
 import { onLanguage, setLanguage, t } from '../shared/i18n'
@@ -478,7 +478,18 @@ function startDetection(refreshCalendarLinks: () => void, mics: ReturnType<typeo
       if (signals === current) { readings++; lastReading = reading; shareGuard.call(callOnMic(reading)); await preCall.tick(reading) }
       return reading
     }, now, active: activeMeeting, bindApp: bindMeetingApp,
-    offer: (p) => { if (!preCall.armed()) prompts.offer(p) }, askStop: (m) => prompts.askStop(m), hide: () => prompts.hide(),
+    offer: (p) => {
+      if (preCall.armed()) return
+      // Double Doink: with "Record calls automatically" on, a detected call starts its notes with no card and without
+      // bringing the window forward mid-call; the recording pill shows it. A stop by hand still closes this call (watch.ts).
+      if (autoRecordsCalls(loadSettings(join(userDataDir(), 'settings.json'))) && !activeMeeting()) {
+        console.info(`CALL auto-record app=${p.app} event=${p.event?.id ?? '-'}`)
+        startMeeting({ title: p.title || t('{app} call', { app: p.app ?? '' }).trim(), event: p.event, app: p.app })
+        prompts.hide(); watcher.cleared()
+        return
+      }
+      prompts.offer(p)
+    }, askStop: (m) => prompts.askStop(m), hide: () => prompts.hide(),
     // the call ended: the same stop as the widget's Stop button, then say so
     autoStop: (m) => { widget.callEnded(m.id); stopMeeting(m.id, 'call-ended'); prompts.stopped(m) },
     silentMs: () => { if (isFake() && fakeSilence !== undefined) return fakeSilence; const m = activeMeeting(); return m ? liveSilentMs(m.id) : 0 },

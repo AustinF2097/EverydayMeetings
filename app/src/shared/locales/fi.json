@@ -1137,5 +1137,7 @@
   "Save as Markdown…": "Tallenna Markdownina…",
   "Summary, notes and transcript": "Yhteenveto, muistiinpanot ja litterointi",
   "Terms": "Ehdot",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Luomalla linkin hyväksyt asiakirjat {terms} ja {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Luomalla linkin hyväksyt asiakirjat {terms} ja {privacy}.",
+  "Record calls automatically": "Tallenna puhelut automaattisesti",
+  "Start taking notes as soon as a call is detected, without asking.": "Aloita muistiinpanot heti, kun puhelu havaitaan, kysymättä."
 }

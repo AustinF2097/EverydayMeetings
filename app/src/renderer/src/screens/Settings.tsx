@@ -420,6 +420,15 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
               }, 'detect-meetings-retry') }} />
             <div className="settings-row">
               <div className="settings-row-copy">
+                <p className="settings-label">{t('Record calls automatically')}</p>
+                <p className="settings-description">{t('Start taking notes as soon as a call is detected, without asking.')}</p>
+              </div>
+              <SettingsToggle data-testid="auto-record-toggle" disabled={!prefs || prefs.meetingReminders === 'off'} role="switch" aria-checked={!!prefs?.autoRecordCalls && prefs.meetingReminders !== 'off'} aria-label={t('Record calls automatically')}
+                onClick={() => { if (!prefs) return; const on = !prefs.autoRecordCalls; return general.save(async () => { await window.yogurt.settings.setAutoRecordCalls(on); setPrefs(p => p && { ...p, autoRecordCalls: on }) }, 'auto-record-retry') }}
+                className="settings-toggle"><span className="settings-toggle-knob" /></SettingsToggle>
+            </div>
+            <div className="settings-row">
+              <div className="settings-row-copy">
                 <p className="settings-label">{t('Remind me to tell others I’m recording')}</p>
                 <p className="settings-description">{t('Show a brief reminder when recording starts.')}</p>
               </div>

@@ -1071,5 +1071,7 @@
   "Save as Markdown…": "另存為 Markdown…",
   "Summary, notes and transcript": "摘要、筆記和逐字稿",
   "Terms": "條款",
-  "By creating a link, you agree to our {terms} and {privacy}.": "建立連結即表示你同意我們的{terms}和{privacy}。"
+  "By creating a link, you agree to our {terms} and {privacy}.": "建立連結即表示你同意我們的{terms}和{privacy}。",
+  "Record calls automatically": "自動錄製通話",
+  "Start taking notes as soon as a call is detected, without asking.": "偵測到通話後立即開始記錄，無需詢問。"
 }

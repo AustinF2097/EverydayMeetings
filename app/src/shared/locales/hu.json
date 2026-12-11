@@ -1104,5 +1104,7 @@
   "Save as Markdown…": "Mentés Markdownként…",
   "Summary, notes and transcript": "Összefoglaló, jegyzetek és átirat",
   "Terms": "Feltételek",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Link létrehozásával elfogadod: {terms} és {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Link létrehozásával elfogadod: {terms} és {privacy}.",
+  "Record calls automatically": "Hívások automatikus rögzítése",
+  "Start taking notes as soon as a call is detected, without asking.": "Jegyzetelés indítása, amint hívás észlelhető, kérdezés nélkül."
 }

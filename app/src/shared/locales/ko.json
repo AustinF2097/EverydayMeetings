@@ -1071,5 +1071,7 @@
   "Save as Markdown…": "Markdown으로 저장…",
   "Summary, notes and transcript": "요약, 메모 및 대화록",
   "Terms": "약관",
-  "By creating a link, you agree to our {terms} and {privacy}.": "링크를 만들면 당사의 {terms} 및 {privacy}에 동의하게 됩니다."
+  "By creating a link, you agree to our {terms} and {privacy}.": "링크를 만들면 당사의 {terms} 및 {privacy}에 동의하게 됩니다.",
+  "Record calls automatically": "통화 자동 녹음",
+  "Start taking notes as soon as a call is detected, without asking.": "통화가 감지되면 묻지 않고 바로 메모를 시작합니다."
 }

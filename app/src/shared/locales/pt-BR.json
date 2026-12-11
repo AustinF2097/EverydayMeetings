@@ -1149,5 +1149,7 @@
   "Save as Markdown…": "Salvar como Markdown…",
   "Summary, notes and transcript": "Resumo, notas e transcrição",
   "Terms": "Termos",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Ao criar um link, você aceita nossos {terms} e nossa {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Ao criar um link, você aceita nossos {terms} e nossa {privacy}.",
+  "Record calls automatically": "Gravar chamadas automaticamente",
+  "Start taking notes as soon as a call is detected, without asking.": "Começar a fazer anotações assim que uma chamada for detectada, sem perguntar."
 }

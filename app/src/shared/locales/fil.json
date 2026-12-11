@@ -1119,5 +1119,7 @@
   "Save as Markdown…": "I-save bilang Markdown…",
   "Summary, notes and transcript": "Buod, mga tala at transcript",
   "Terms": "Mga Tuntunin",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Sa paggawa ng link, tinatanggap mo ang aming {terms} at {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Sa paggawa ng link, tinatanggap mo ang aming {terms} at {privacy}.",
+  "Record calls automatically": "Awtomatikong i-record ang mga tawag",
+  "Start taking notes as soon as a call is detected, without asking.": "Magsimulang mag-tala sa sandaling may matukoy na tawag, nang hindi nagtatanong."
 }

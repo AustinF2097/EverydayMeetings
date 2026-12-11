@@ -1151,5 +1151,7 @@
   "Save as Markdown…": "Salvează ca Markdown…",
   "Summary, notes and transcript": "Rezumat, notițe și transcriere",
   "Terms": "Termeni",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Creând un link, accepți documentele {terms} și {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Creând un link, accepți documentele {terms} și {privacy}.",
+  "Record calls automatically": "Înregistrează apelurile automat",
+  "Start taking notes as soon as a call is detected, without asking.": "Începe notițele imediat ce este detectat un apel, fără să întrebe."
 }

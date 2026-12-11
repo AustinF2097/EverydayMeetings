@@ -1104,5 +1104,7 @@
   "Save as Markdown…": "Markdown হিসেবে সংরক্ষণ…",
   "Summary, notes and transcript": "সারাংশ, নোট ও প্রতিলিপি",
   "Terms": "শর্তাবলী",
-  "By creating a link, you agree to our {terms} and {privacy}.": "লিঙ্ক তৈরি করে আপনি আমাদের {terms} ও {privacy} মেনে নিচ্ছেন।"
+  "By creating a link, you agree to our {terms} and {privacy}.": "লিঙ্ক তৈরি করে আপনি আমাদের {terms} ও {privacy} মেনে নিচ্ছেন।",
+  "Record calls automatically": "কল স্বয়ংক্রিয়ভাবে রেকর্ড করুন",
+  "Start taking notes as soon as a call is detected, without asking.": "কল শনাক্ত হওয়ামাত্র জিজ্ঞাসা না করেই নোট নেওয়া শুরু করুন।"
 }

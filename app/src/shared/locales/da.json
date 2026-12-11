@@ -1128,5 +1128,7 @@
   "Save as Markdown…": "Gem som Markdown…",
   "Summary, notes and transcript": "Resumé, noter og transskription",
   "Terms": "Vilkår",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Ved at oprette et link accepterer du vores {terms} og {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Ved at oprette et link accepterer du vores {terms} og {privacy}.",
+  "Record calls automatically": "Optag opkald automatisk",
+  "Start taking notes as soon as a call is detected, without asking.": "Begynd at tage noter, så snart et opkald registreres, uden at spørge."
 }

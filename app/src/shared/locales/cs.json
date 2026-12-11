@@ -1173,5 +1173,7 @@
   "Save as Markdown…": "Uložit jako Markdown…",
   "Summary, notes and transcript": "Shrnutí, poznámky a přepis",
   "Terms": "Podmínky",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Vytvořením odkazu přijímáte naše {terms} a {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Vytvořením odkazu přijímáte naše {terms} a {privacy}.",
+  "Record calls automatically": "Nahrávat hovory automaticky",
+  "Start taking notes as soon as a call is detected, without asking.": "Začít psát poznámky hned po rozpoznání hovoru, bez ptaní."
 }

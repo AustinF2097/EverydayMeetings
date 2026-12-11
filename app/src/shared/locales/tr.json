@@ -1104,5 +1104,7 @@
   "Save as Markdown…": "Markdown olarak kaydet…",
   "Summary, notes and transcript": "Özet, notlar ve döküm",
   "Terms": "Koşullar",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Bağlantı oluşturarak {terms} ve {privacy} belgelerimizi kabul edersiniz."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Bağlantı oluşturarak {terms} ve {privacy} belgelerimizi kabul edersiniz.",
+  "Record calls automatically": "Aramaları otomatik kaydet",
+  "Start taking notes as soon as a call is detected, without asking.": "Bir arama algılanır algılanmaz sormadan not almaya başla."
 }

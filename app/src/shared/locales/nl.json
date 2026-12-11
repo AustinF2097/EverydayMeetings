@@ -1131,5 +1131,7 @@
   "Save as Markdown…": "Opslaan als Markdown…",
   "Summary, notes and transcript": "Samenvatting, notities en transcript",
   "Terms": "Voorwaarden",
-  "By creating a link, you agree to our {terms} and {privacy}.": "Door een link te maken, aanvaard je onze {terms} en ons {privacy}."
+  "By creating a link, you agree to our {terms} and {privacy}.": "Door een link te maken, aanvaard je onze {terms} en ons {privacy}.",
+  "Record calls automatically": "Gesprekken automatisch opnemen",
+  "Start taking notes as soon as a call is detected, without asking.": "Begin met notities zodra een gesprek wordt herkend, zonder te vragen."
 }

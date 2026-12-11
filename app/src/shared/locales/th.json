@@ -1071,5 +1071,7 @@
   "Save as Markdown…": "บันทึกเป็น Markdown…",
   "Summary, notes and transcript": "สรุป บันทึก และข้อความถอดเสียง",
   "Terms": "ข้อกำหนด",
-  "By creating a link, you agree to our {terms} and {privacy}.": "เมื่อสร้างลิงก์ คุณยอมรับ{terms}และ{privacy}ของเรา"
+  "By creating a link, you agree to our {terms} and {privacy}.": "เมื่อสร้างลิงก์ คุณยอมรับ{terms}และ{privacy}ของเรา",
+  "Record calls automatically": "บันทึกการโทรอัตโนมัติ",
+  "Start taking notes as soon as a call is detected, without asking.": "เริ่มจดโน้ตทันทีที่ตรวจพบการโทร โดยไม่ต้องถาม"
 }

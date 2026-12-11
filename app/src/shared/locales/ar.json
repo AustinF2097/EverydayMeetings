@@ -1190,5 +1190,7 @@
   "Save as Markdown…": "حفظ بصيغة Markdown…",
   "Summary, notes and transcript": "الملخص والملاحظات والنص المكتوب",
   "Terms": "الشروط",
-  "By creating a link, you agree to our {terms} and {privacy}.": "بإنشاء رابط، فإنك توافق على {terms} و{privacy} لدينا."
+  "By creating a link, you agree to our {terms} and {privacy}.": "بإنشاء رابط، فإنك توافق على {terms} و{privacy} لدينا.",
+  "Record calls automatically": "سجّل المكالمات تلقائيًا",
+  "Start taking notes as soon as a call is detected, without asking.": "ابدأ تدوين الملاحظات فور اكتشاف مكالمة، دون أن تسأل."
 }

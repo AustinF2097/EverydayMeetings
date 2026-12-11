@@ -572,5 +572,7 @@
   "Terms": "Terms",
   "By creating a link, you agree to our {terms} and {privacy}.": "By creating a link, you agree to our {terms} and {privacy}.",
   "Save as Markdown…": "Save as Markdown…",
-  "Summary, notes and transcript": "Summary, notes and transcript"
+  "Summary, notes and transcript": "Summary, notes and transcript",
+  "Record calls automatically": "Record calls automatically",
+  "Start taking notes as soon as a call is detected, without asking.": "Start taking notes as soon as a call is detected, without asking."
 }

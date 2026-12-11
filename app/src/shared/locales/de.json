@@ -1131,5 +1131,7 @@
   "Terms": "Bedingungen",
   "By creating a link, you agree to our {terms} and {privacy}.": "Mit dem Erstellen des Links akzeptierst du {terms} und {privacy}.",
   "Save as Markdown…": "Als Markdown speichern…",
-  "Summary, notes and transcript": "Zusammenfassung, Notizen und Transkript"
+  "Summary, notes and transcript": "Zusammenfassung, Notizen und Transkript",
+  "Record calls automatically": "Anrufe automatisch aufnehmen",
+  "Start taking notes as soon as a call is detected, without asking.": "Notizen starten, sobald ein Anruf erkannt wird, ohne nachzufragen."
 }

@@ -1071,5 +1071,7 @@
   "Save as Markdown…": "Markdownとして保存…",
   "Summary, notes and transcript": "要約、メモ、文字起こし",
   "Terms": "利用規約",
-  "By creating a link, you agree to our {terms} and {privacy}.": "リンクを作成すると、当社の{terms}と{privacy}に同意したものとします。"
+  "By creating a link, you agree to our {terms} and {privacy}.": "リンクを作成すると、当社の{terms}と{privacy}に同意したものとします。",
+  "Record calls automatically": "通話を自動で記録",
+  "Start taking notes as soon as a call is detected, without asking.": "通話を検出したら、確認せずにすぐメモを開始します。"
 }

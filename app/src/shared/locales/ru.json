@@ -1171,5 +1171,7 @@
   "Terms": "Условия",
   "By creating a link, you agree to our {terms} and {privacy}.": "Создавая ссылку, вы принимаете «{terms}» и «{privacy}».",
   "Save as Markdown…": "Сохранить как Markdown…",
-  "Summary, notes and transcript": "Сводка, заметки и расшифровка"
+  "Summary, notes and transcript": "Сводка, заметки и расшифровка",
+  "Record calls automatically": "Записывать звонки автоматически",
+  "Start taking notes as soon as a call is detected, without asking.": "Начинать заметки сразу после обнаружения звонка, не спрашивая."
 }

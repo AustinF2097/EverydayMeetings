@@ -1143,5 +1143,7 @@
   "Save as Markdown…": "שמירה כ-Markdown…",
   "Summary, notes and transcript": "סיכום, הערות ותמלול",
   "Terms": "תנאים",
-  "By creating a link, you agree to our {terms} and {privacy}.": "ביצירת קישור אתם מסכימים ל{terms} ול{privacy} שלנו."
+  "By creating a link, you agree to our {terms} and {privacy}.": "ביצירת קישור אתם מסכימים ל{terms} ול{privacy} שלנו.",
+  "Record calls automatically": "הקלטת שיחות אוטומטית",
+  "Start taking notes as soon as a call is detected, without asking.": "להתחיל לרשום הערות ברגע שמזוהה שיחה, בלי לשאול."
 }
