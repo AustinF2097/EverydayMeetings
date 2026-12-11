@@ -1,0 +1,71 @@
+# EverydayMeetings (Double Doink): builds the Mac app on GitHub's Macs whenever the app changes on double-doink, and
+# publishes EverydayMeetings-mac-arm64.dmg as this fork's newest release (tag em-<version>). Ship It's EverydayMeetings
+# button then copies it onto Pancreaserver (pancreaserver-notify/everydaymeetings/publish.sh).
+# Signed only on the runner (ad hoc), not by Apple: macOS asks once, via System Settings → Privacy & Security →
+# Open Anyway. With a Developer ID later, sign and notarize here instead.
+# Uses its own em- tags so Yogurt's release.yml (v* tags) never runs.
+name: EverydayMeetings Mac build
+
+on:
+  push:
+    branches: [double-doink]
+    paths: ['app/**', 'packages/**', 'pnpm-lock.yaml', '.github/workflows/everydaymeetings-mac.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: everydaymeetings-mac
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Xcode
+        run: sudo xcode-select -s /Applications/Xcode_26.4.1.app && xcodebuild -version
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck and test
+        run: |
+          pnpm -C app typecheck
+          pnpm -C app test
+      # every build is newer than the last, so it always reads as an update: year.month.dayhourminute (2026.12.111347)
+      - name: Version
+        id: v
+        run: |
+          V="$(date -u +%Y).$((10#$(date -u +%m))).$((10#$(date -u +%d%H%M)))"
+          node -e 'const f="app/package.json",fs=require("fs"),p=JSON.parse(fs.readFileSync(f));p.version=process.argv[1];fs.writeFileSync(f,JSON.stringify(p,null,2)+"\n")' "$V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: Build
+        run: |
+          pnpm -C app run native
+          pnpm -C app exec electron-vite build
+      # The app alone (no updater: copies update by downloading the new .dmg), then signed ad hoc as a whole so every
+      # part runs on Apple silicon and macOS sees one app, then packed into the .dmg.
+      - name: Package
+        run: |
+          cd app
+          echo "{\"extends\":\"$PWD/electron-builder.yml\",\"publish\":null}" > "$RUNNER_TEMP/em.json"
+          CSC_IDENTITY_AUTO_DISCOVERY=false pnpm exec electron-builder --mac dir --arm64 --publish never --config "$RUNNER_TEMP/em.json"
+          APP=dist/mac-arm64/EverydayMeetings.app
+          [ ! -e "$APP/Contents/Resources/app-update.yml" ] || { echo "::error::this build must not have an update feed"; exit 1; }
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP"
+          node scripts/asar-check.mjs "$APP/Contents/Resources/app.asar"
+          mkdir -p "$RUNNER_TEMP/dmg" && cp -R "$APP" "$RUNNER_TEMP/dmg/" && ln -s /Applications "$RUNNER_TEMP/dmg/Applications"
+          hdiutil create -volname EverydayMeetings -srcfolder "$RUNNER_TEMP/dmg" -ov -format UDZO dist/EverydayMeetings-mac-arm64.dmg
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "em-$V" app/dist/EverydayMeetings-mac-arm64.dmg --target "$GITHUB_SHA" --latest \
+            --title "EverydayMeetings $V" \
+            --notes "Built from ${GITHUB_SHA::7} on double-doink. Apple silicon, macOS 14.4 or newer. Signed ad hoc, not notarized: the first time, open it from System Settings → Privacy & Security → Open Anyway."
