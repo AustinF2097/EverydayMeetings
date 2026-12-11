@@ -11,7 +11,8 @@ describe('Double Doink brand', () => {
   it('keeps its own data folder and updates only from the fork', () => {
     expect(BRAND.folder).toBe('EverydayMeetings')
     expect(BRAND.repo).toBe('AustinF2097/yogurt')
-    expect(BRAND.feed).toBe('https://notify.pancreaserver.com/mac/everydaymeetings')
+    expect(BRAND.feed).toBe('https://apps.pancreaserver.com/everydaymeetings')
+    expect(BRAND.shareSite).toBe('https://share.pancreaserver.com')
   })
   it('builds as com.doubledoink.everydaymeetings and updates from Pancreaserver', () => {
     const yml = readFileSync(new URL('../electron-builder.yml', import.meta.url), 'utf8')

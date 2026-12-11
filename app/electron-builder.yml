@@ -8,7 +8,7 @@ copyright: Copyright © 2026 Frigade, Double Doink
 # EverydayMeetings: Ship It publishes each build to Pancreaserver, and installed copies update from there
 publish:
   provider: generic
-  url: https://notify.pancreaserver.com/mac/everydaymeetings
+  url: https://apps.pancreaserver.com/everydaymeetings
 extraMetadata:
   name: yogurt
 directories:
