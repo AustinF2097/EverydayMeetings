@@ -12,7 +12,7 @@ const paths = (text: string) => [...text.matchAll(/ d="([^"]+)"/g)].map(m => m[1
 
 it('draws the waveform mark everywhere it shows, nine bars inside its square', () => {
   expect(MARK.match(/M/g)).toHaveLength(9)
-  for (const [x, y] of MARK.matchAll(/M([\d.]+) ([\d.]+)/g).map(m => [Number(m[1]), Number(m[2])])) {
+  for (const [x, y] of [...MARK.matchAll(/M([\d.]+) ([\d.]+)/g)].map(m => [Number(m[1]), Number(m[2])])) {
     expect(x).toBeGreaterThanOrEqual(0); expect(x).toBeLessThanOrEqual(100)
     expect(y).toBeGreaterThanOrEqual(0); expect(y).toBeLessThanOrEqual(100)
   }

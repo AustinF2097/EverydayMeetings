@@ -1,0 +1,26 @@
+/*
+ * EverydayMeetings (Double Doink): EverydayT1D type on top of upstream's styles. Loaded last so upstream files stay
+ * untouched apart from --font-sans. Barlow for reading, Barlow Condensed 700–800 for titles, as on the mockups.
+ */
+:root { --font-display: "Barlow Condensed", "Avenir Next Condensed", -apple-system, system-ui, sans-serif; }
+
+/* Barlow runs smaller than the system font at the same size, so the base steps up a pixel */
+body { font-size: 14px; letter-spacing: 0; }
+
+/* page titles: Home, a folder, search, Ask */
+.library-page-heading h1, .ask-home-title, .settings-heading {
+  font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: .2px;
+}
+.meeting-search-page .library-page-heading h1 { font-size: 30px; line-height: 1; }
+
+/* a meeting's title on its note */
+h1.note-title-type { font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1.08; letter-spacing: .2px; }
+
+/* summary sections: Decisions, Action items… */
+.note-prose :is(h1, h2, h3) { font-family: var(--font-display); font-weight: 700; letter-spacing: .2px; }
+.note-prose h1 { font-size: 23px; }
+.note-prose h2 { font-size: 20px; }
+.note-prose h3 { font-size: 17px; }
+
+/* Settings section titles read as the mockup's uppercase labels */
+.settings-section-heading { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
