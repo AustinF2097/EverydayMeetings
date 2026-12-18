@@ -1,3 +1,4 @@
+import { APP_NAME, branded } from '../../shared/brand'
 import { AUDIO_SPEAKER } from '../../shared/audioUpload'
 import { isMine, micVoice } from '../../shared/micVoice'
 import { spokenLanguageName, type Spoken } from '../../shared/spoken'
@@ -137,7 +138,8 @@ export type Ctx = {
 
 export function createMcp(d: McpDeps): Mcp {
   const mac = (d.platform ?? 'darwin') === 'darwin'
-  const listed = mcpTools(d.platform ?? 'darwin')
+  // EverydayMeetings: the app's own name wherever the tools describe it (brand.ts); meeting content is never renamed
+  const listed = mcpTools(d.platform ?? 'darwin').map((tool) => ({ ...tool, description: branded(tool.description) }))
   const log = d.log ?? ((line: string) => console.info('MCP', line))
   // the calendar's people with their emails (null when the calendar gave none): another app can write to them or match them
   const summary = (m: Meeting) => ({ id: m.id, title: m.title, start: iso(m.startedAt), end: iso(m.endedAt), people: m.attendees.map((a) => a.name),
@@ -295,8 +297,9 @@ export function createMcp(d: McpDeps): Mcp {
   Object.assign(tools, changeHandlers(ctx), importHandlers(ctx))
 
   const ok = (msgId: unknown, result: object) => ({ jsonrpc: '2.0', id: msgId, result })
-  const fail = (msgId: unknown, code: number, message: string) => ({ jsonrpc: '2.0', id: msgId ?? null, error: { code, message } })
-  const said = (msgId: unknown, body: string, isError = false) => ok(msgId, { content: [{ type: 'text', text: body }], ...(isError ? { isError: true } : {}) })
+  const fail = (msgId: unknown, code: number, message: string) => ({ jsonrpc: '2.0', id: msgId ?? null, error: { code, message: branded(message) } })
+  // only the app's own messages (errors) take its name: a result can hold a transcript where someone says "Yogurt"
+  const said = (msgId: unknown, body: string, isError = false) => ok(msgId, { content: [{ type: 'text', text: isError ? branded(body) : body }], ...(isError ? { isError: true } : {}) })
   /** a change, by tool and the ids it named: what happened, for main.log */
   const logged = (name: string, a: Args, outcome: string) => {
     const ids = Object.values(a).filter((v): v is string => typeof v === 'string' && UUID.test(v))
@@ -314,9 +317,9 @@ export function createMcp(d: McpDeps): Mcp {
         return ok(msgId, {
           protocolVersion: VERSIONS.includes(String(asked)) ? asked : VERSIONS[0],
           capabilities: { tools: {} },
-          serverInfo: { name: 'yogurt', title: 'Yogurt', version: d.version },
-          instructions: `Yogurt holds the person's meeting notes, transcripts and recordings on this ${mac ? 'Mac' : 'computer'}. Use list_meetings or search to find a meeting, then get_meeting, get_transcript or get_audio. During a meeting, live_transcript follows what is being said.`
-            + " With changes allowed in Yogurt's Settings, it can also file and edit meetings, take notes of a call, write a meeting's summary or the person's notes (set_summary, set_my_notes), and bring in meetings from other notes apps (create_meeting).",
+          serverInfo: { name: APP_NAME.toLowerCase(), title: APP_NAME, version: d.version },
+          instructions: branded(`Yogurt holds the person's meeting notes, transcripts and recordings on this ${mac ? 'Mac' : 'computer'}. Use list_meetings or search to find a meeting, then get_meeting, get_transcript or get_audio. During a meeting, live_transcript follows what is being said.`
+            + " With changes allowed in Yogurt's Settings, it can also file and edit meetings, take notes of a call, write a meeting's summary or the person's notes (set_summary, set_my_notes), and bring in meetings from other notes apps (create_meeting).",)
         })
       }
       if (method === 'ping') return ok(msgId, {})

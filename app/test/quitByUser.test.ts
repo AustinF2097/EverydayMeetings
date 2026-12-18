@@ -1,3 +1,4 @@
+import { BRAND, branded } from '../src/shared/brand'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -50,7 +51,8 @@ describe('the person quitting Yogurt keeps AI apps from starting it again (#147)
     for (const f of ['native/yogurt-mcp-relay/src/main.rs', 'native/yogurt-mcp/main.swift']) {
       const src = readFileSync(join(__dirname, '..', f), 'utf8')
       expect(src).toContain(`"${QUIT_MARKER}"`)
-      expect(src).toContain(`"${CLOSED}"`)
+      // EverydayMeetings: the Mac helper says the app's own name (brand.ts); the Windows/Linux relay is upstream's
+      expect(src).toContain(`"${f.endsWith('.swift') ? branded(CLOSED, BRAND.name) : CLOSED}"`)
     }
   })
 })

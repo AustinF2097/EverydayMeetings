@@ -14,6 +14,15 @@ describe('Double Doink brand', () => {
     expect(BRAND.feed).toBe('https://apps.pancreaserver.com/everydaymeetings')
     expect(BRAND.shareSite).toBe('https://share.pancreaserver.com')
   })
+  it('gives AI apps an MCP helper with its own name, signed like yogurt-mcp', () => {
+    const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
+    expect(BRAND.mcpHelper).toBe('everydaymeetings-mcp')
+    expect(read('scripts/native.sh')).toContain('cp -f resources/bin/yogurt-mcp resources/bin/everydaymeetings-mcp')
+    expect(read('scripts/sign.cjs')).toContain("'everydaymeetings-mcp': 'entitlements.none.plist'")
+    const swift = read('native/yogurt-mcp/main.swift')
+    expect(swift).toContain('Application Support/EverydayMeetings')
+    expect(swift).toContain('"com.doubledoink.everydaymeetings"')
+  })
   it('builds as com.doubledoink.everydaymeetings and updates from Pancreaserver', () => {
     const yml = readFileSync(new URL('../electron-builder.yml', import.meta.url), 'utf8')
     expect(yml).toMatch(/^appId: com\.doubledoink\.everydaymeetings$/m)

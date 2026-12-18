@@ -9,6 +9,7 @@ const HELPERS = {
   'whisper-server': 'entitlements.none.plist',
   'parakeet-server': 'entitlements.none.plist',
   'yogurt-mcp': 'entitlements.none.plist',
+  'everydaymeetings-mcp': 'entitlements.none.plist',
 }
 
 /** The entitlements file for a helper; null for everything else (Electron's own files) */

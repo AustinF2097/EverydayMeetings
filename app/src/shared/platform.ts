@@ -1,3 +1,4 @@
+import { MCP_HELPER } from './brand'
 import { PERMISSION_KINDS } from '../main/permissions'
 import type { PermissionKind } from './types'
 
@@ -47,7 +48,7 @@ export function platformOf(real: string, env: Record<string, string | undefined>
 export type HelperKind = 'system' | 'audio' | 'mcp' | 'whisper' | 'parakeet'
 /** The helper programs in resources/bin. The Mac's system helper is yogurt-mac; on Windows and Linux it is yogurt-system. */
 export function helperFile(kind: HelperKind, platform: string): string {
-  const base = { system: platform === 'darwin' ? 'yogurt-mac' : 'yogurt-system', audio: 'yogurt-audio', mcp: 'yogurt-mcp', whisper: 'whisper-server', parakeet: 'parakeet-server' }[kind]
+  const base = { system: platform === 'darwin' ? 'yogurt-mac' : 'yogurt-system', audio: 'yogurt-audio', mcp: platform === 'darwin' ? MCP_HELPER : 'yogurt-mcp', whisper: 'whisper-server', parakeet: 'parakeet-server' }[kind]
   return platform === 'win32' ? `${base}.exe` : base
 }
 

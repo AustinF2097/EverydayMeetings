@@ -19,6 +19,8 @@ for name in yogurt-mac yogurt-audio yogurt-mcp; do
   xcrun swiftc -O -target arm64-apple-macos14.4 "$@" -o "$out" -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __info_plist -Xlinker "$plist"
   echo "built $out"
 done
+# EverydayMeetings: the MCP helper under the app's own name (brand.ts MCP_HELPER); yogurt-mcp stays for AI apps set up before
+cp -f resources/bin/yogurt-mcp resources/bin/everydaymeetings-mcp
 
 # whisper-server: whisper.cpp at a pinned commit, Metal on, the Metal shaders embedded so it is one file.
 # The clone and build live in native/.whisper-build (gitignored); only the finished program is copied out.

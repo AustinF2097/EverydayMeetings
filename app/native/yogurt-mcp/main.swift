@@ -12,7 +12,7 @@ signal(SIGPIPE, SIG_IGN)
 func fail(_ s: String) -> Never { FileHandle.standardError.write((s + "\n").data(using: .utf8)!); exit(1) }
 
 let env = ProcessInfo.processInfo.environment
-let profile = env["YOGURT_USER_DATA"] ?? (NSHomeDirectory() + "/Library/Application Support/Yogurt")
+let profile = env["YOGURT_USER_DATA"] ?? (NSHomeDirectory() + "/Library/Application Support/EverydayMeetings")  // EverydayMeetings: its own folder (brand.ts DATA_FOLDER)
 let path = profile + "/mcp.sock"
 /// Yogurt leaves this in the profile when the person quits it, and removes it when they open it again (#147)
 let quitMarker = profile + "/" + "quit-by-user"
@@ -24,7 +24,7 @@ func connectOnce() -> Int32? {
   var addr = sockaddr_un()
   addr.sun_family = sa_family_t(AF_UNIX)
   let bytes = Array(path.utf8)
-  guard bytes.count < MemoryLayout.size(ofValue: addr.sun_path) else { fail("Yogurt's folder path is too long for its connection.") }
+  guard bytes.count < MemoryLayout.size(ofValue: addr.sun_path) else { fail("EverydayMeetings' folder path is too long for its connection.") }
   withUnsafeMutableBytes(of: &addr.sun_path) { buf in for (i, b) in bytes.enumerated() { buf[i] = b }; buf[bytes.count] = 0 }
   let ok = withUnsafePointer(to: &addr) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { connect(fd, $0, socklen_t(MemoryLayout<sockaddr_un>.size)) } }
   if ok == 0 { return fd }
@@ -54,16 +54,16 @@ func waitForYogurt(tries: Int) -> Int32? {
 var fd = connectOnce()
 if fd == nil && env["YOGURT_MCP_NO_LAUNCH"] == nil {
   // the person quit Yogurt: an AI app doesn't bring it back until they open it themselves (#147)
-  if quitByPerson() { fail("Yogurt is closed. Open Yogurt to use your meetings.") }
+  if quitByPerson() { fail("EverydayMeetings is closed. Open EverydayMeetings to use your meetings.") }
   // -g: in the background, so starting a chat never pulls Yogurt in front; --hidden: and Yogurt opens no window (#54)
   // --started-by=ai-app: and it watches for no calls until the person opens it (#147)
   let open = Process()
   open.executableURL = URL(fileURLWithPath: "/usr/bin/open")
-  open.arguments = ["-g", "-b", "so.yogurt.app", "--args", "--hidden", "--started-by=ai-app"]
+  open.arguments = ["-g", "-b", "com.doubledoink.everydaymeetings", "--args", "--hidden", "--started-by=ai-app"]
   try? open.run(); open.waitUntilExit()
   fd = waitForYogurt(tries: 60)
 }
-guard let first = fd else { fail("Yogurt isn't running, and it couldn't be opened. Open Yogurt, then try again.") }
+guard let first = fd else { fail("EverydayMeetings isn't running, and it couldn't be opened. Open EverydayMeetings, then try again.") }
 
 // sock and initialize change together, under state
 let state = NSCondition()
